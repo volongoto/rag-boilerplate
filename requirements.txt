@@ -1,0 +1,11 @@
+transformers
+langchain
+langchain-community
+langchain-huggingface
+faiss-cpu
+tqdm
+smolagents
+fastapi
+uvicorn
+openai
+sentence-transformers

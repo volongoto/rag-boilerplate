@@ -1,0 +1,27 @@
+# 🔐 敏感信息 - 绝对不要提交
+.env
+*.key
+*.secret
+*.pem
+
+# 🗄️ 本地生成的大文件/缓存
+hf_cache/
+vector_db/
+output/
+*.db
+*.sqlite
+*.pkl
+
+# 🐍 Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+
+# 📦 构建产物
+build/
+dist/
+*.egg-info/

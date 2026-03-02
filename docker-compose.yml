@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # 一站式双栏对比 Web 服务端
+  rag-web:
+    build: .
+    container_name: rag_comparer_web
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # 挂载宿主机的 vector_db 和 output 目录，避免容器销毁后丢失数据，也可以实现数据共享
+      - ./vector_db:/app/vector_db
+      - ./output:/app/output
+      # 挂载 HuggingFace 模型缓存，避免以后重建容器时每次都要从网上下几百兆的环境
+      - ./hf_cache:/root/.cache/huggingface
+    # 直接拉起 FastAPI Web服务后端
+    command: uvicorn app:app --host 0.0.0.0 --port 8000
+
+  # 运行数据初始化与重新构建知识库（如果需要重新生成数据集或切块数据）
+  rag-init:
+    build: .
+    container_name: rag_agent_init
+    env_file:
+      - .env
+    volumes:
+      - ./西游记白话文:/app/西游记白话文
+      - ./vector_db:/app/vector_db
+      - ./output:/app/output
+      - ./hf_cache:/root/.cache/huggingface
+    # 按顺序执行 etl 和 split_chunk
+    command: sh -c "python etl.py && python split_chunk.py"
